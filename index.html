@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>One Last Thing</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .box {
+      text-align: center;
+    }
+    h1 {
+      font-size: 26px;
+      margin-bottom: 30px;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    #yes {
+      background: #28a745;
+      color: white;
+    }
+    #no {
+      background: #dc3545;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1 id="question">Will you miss this journey?</h1>
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+</div>
+
+<script>
+  const questions = [
+    "Did this place change you?",
+    "Was it worth staying till the end?",
+    "Will you remember the people?",
+    "Are you smiling while reading this?",
+  ];
+
+  let step = 0;
+
+  const yesBtn = document.getElementById("yes");
+  const noBtn = document.getElementById("no");
+  const question = document.getElementById("question");
+
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+
+  yesBtn.addEventListener("click", () => {
+    if (step < questions.length) {
+      question.innerText = questions[step];
+      step++;
+    } else {
+      document.body.innerHTML = `
+        <div class="box">
+          <h1>My Farewell Message 💛</h1>
+          <p style="font-size:18px; max-width:500px;">
+            No matter what choices you made above,  
+            the truth is — this journey mattered to me.  
+            The people, the chaos, the growth… all of it.  
+            Thank you for being a part of my story.  
+            This isn’t goodbye. It’s just see you later.
+          </p>
+        </div>
+      `;
+    }
+  });
+</script>
+
+</body>
+</html>
